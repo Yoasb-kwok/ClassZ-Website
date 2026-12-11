@@ -20,6 +20,8 @@ function initials(name?: string) {
 
 export function ClasszAdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || ""
+  const crmWorkspace =
+    /^\/admin\/center-crm\/\d+(?:\/|$)/.test(pathname) || pathname === "/admin/center-crm/setup"
   const router = useRouter()
   const { locale, setLocale, t } = useLanguage()
   const zh = locale === "zh-TW"
@@ -34,6 +36,7 @@ export function ClasszAdminShell({ children }: { children: React.ReactNode }) {
   })
 
   useEffect(() => {
+    if (crmWorkspace) return
     if (!session?.token || session.token === "demo-classz-token") return
     let cancelled = false
     apiGet<{ modules: string[] }>("/me/modules")
@@ -54,7 +57,7 @@ export function ClasszAdminShell({ children }: { children: React.ReactNode }) {
     return () => {
       cancelled = true
     }
-  }, [session?.token])
+  }, [session?.token, crmWorkspace])
 
   const groups = useMemo(() => {
     const raw = getAdminNavGroupsForRole(session?.user.role || "center_admin")
@@ -109,6 +112,14 @@ export function ClasszAdminShell({ children }: { children: React.ReactNode }) {
       )}
     </nav>
   )
+
+  if (crmWorkspace) {
+    return (
+      <div className="classz-admin-theme h-[100dvh] overflow-hidden bg-[#f5f5f5] font-sans antialiased text-[#18302e]">
+        {children}
+      </div>
+    )
+  }
 
   return (
     <div className={`classz-admin-theme h-[100dvh] flex font-sans antialiased ${adminSurface} overflow-hidden`}>
