@@ -5,7 +5,9 @@ import Link from "next/link"
 import { ArrowRight, Building2, Search } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { apiGet } from "@/lib/classz-api-client"
-import { centerCrmFlowPath, clearCenterCrmScope } from "@/lib/center-crm-scope"
+import { useRouter } from "next/navigation"
+import { getClasszSession } from "@/lib/classz-auth"
+import { centerCrmBasePath, clearCenterCrmScope } from "@/lib/center-crm-scope"
 import {
   AdminCard,
   AdminGhostButton,
@@ -29,8 +31,10 @@ type CenterRow = {
 }
 
 export function CenterCrmHub() {
+  const router = useRouter()
   const { locale } = useLanguage()
   const zh = locale === "zh-TW"
+  const [platform, setPlatform] = useState<boolean | null>(null)
   const [rows, setRows] = useState<CenterRow[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -39,9 +43,20 @@ export function CenterCrmHub() {
 
   useEffect(() => {
     clearCenterCrmScope()
-  }, [])
+    const session = getClasszSession()
+    const isPlatform = session?.user.role === "platform_admin"
+    setPlatform(isPlatform)
+    if (!isPlatform && session?.user.center_id) {
+      router.replace(centerCrmBasePath(session.user.center_id))
+    }
+  }, [router])
 
   const load = useCallback(async () => {
+    if (platform !== true) {
+      setRows([])
+      setLoading(platform === null)
+      return
+    }
     setLoading(true)
     setError(null)
     try {
@@ -55,7 +70,7 @@ export function CenterCrmHub() {
     } finally {
       setLoading(false)
     }
-  }, [search, statusFilter])
+  }, [platform, search, statusFilter])
 
   useEffect(() => {
     load()
@@ -123,7 +138,12 @@ export function CenterCrmHub() {
               {rows.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-3 py-8 text-center text-classz-500">
-                    {zh ? "暫無中心" : "No centres"}
+                    <p>{zh ? "暫無中心" : "No centres"}</p>
+                    {!platform ? (
+                      <Link href="/admin/center-crm/setup" className="mt-3 inline-flex text-sm font-semibold text-classz-700 underline">
+                        {zh ? "建立第一間中心" : "Set up your first centre"}
+                      </Link>
+                    ) : null}
                   </td>
                 </tr>
               ) : (
@@ -135,7 +155,7 @@ export function CenterCrmHub() {
                     <td className="px-3 py-2 text-xs">{c.status}</td>
                     <td className="px-3 py-2 text-sm">{c.admin_email || "—"}</td>
                     <td className="px-3 py-2 text-right">
-                      <Link href={centerCrmFlowPath(c.id, "programs")}>
+                      <Link href={centerCrmBasePath(c.id)}>
                         <AdminPrimaryButton type="button" className="inline-flex text-sm py-1.5 px-3">
                           {zh ? "管理 CRM" : "Open CRM"}
                           <ArrowRight className="h-4 w-4" />

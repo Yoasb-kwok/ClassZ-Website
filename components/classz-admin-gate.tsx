@@ -42,7 +42,10 @@ export function ClasszAdminGate({ children }: { children: React.ReactNode }) {
         pathname === "/admin/tasks" ||
         Boolean(pathname?.startsWith("/admin/tasks/")) ||
         pathname === "/admin/teacher-students" ||
-        Boolean(pathname?.startsWith("/admin/teacher-students/"))
+        Boolean(pathname?.startsWith("/admin/teacher-students/")) ||
+        pathname === "/admin/center-crm" ||
+        pathname === "/admin/center-crm/setup" ||
+        Boolean(pathname?.startsWith("/admin/center-crm/"))
       if (!allowed) {
         router.replace("/admin/teacher-students")
         return
