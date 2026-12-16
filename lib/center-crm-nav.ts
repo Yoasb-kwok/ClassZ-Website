@@ -49,7 +49,7 @@ export const CRM_NAV_GROUPS: CrmNavGroup[] = [
         labelEn: "Business overview",
         labelZh: "業務總覽",
         roles: ["owner", "manager"],
-        dest: { kind: "path", path: "/admin" },
+        dest: { kind: "module", slug: "business" },
       },
       {
         id: "notifications",
@@ -186,7 +186,7 @@ export const CRM_NAV_GROUPS: CrmNavGroup[] = [
         labelEn: "Centre profile",
         labelZh: "中心資料",
         roles: ["owner", "manager"],
-        dest: { kind: "path", path: "/admin/centre-profile" },
+        dest: { kind: "module", slug: "profile" },
       },
       {
         id: "centres",

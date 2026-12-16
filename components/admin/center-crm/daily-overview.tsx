@@ -436,7 +436,7 @@ export function DailyOverview() {
                       : "Charts, finance and student trends live in Business overview."}
                   </p>
                 </div>
-                <Link href="/admin" className={`${crmSecondaryBtn} shrink-0`}>
+                <Link href={shell.href(shell.centerId ? `/admin/center-crm/${shell.centerId}/module/business` : "/admin")} className={`${crmSecondaryBtn} shrink-0`}>
                   {zh ? "業務總覽" : "Business overview"}
                 </Link>
               </section>
@@ -576,7 +576,7 @@ export function SetupFirstCentre() {
               : "Add your business details, verification documents, marketplace profile, business hours, first branch and payout account. ClassZ reviews the centre before marketplace publishing."}
           </p>
         </section>
-        <Link href={shell.href("/for-learning-centres/join")} className={`${crmPrimaryBtn} w-fit min-w-[250px]`}>
+        <Link href={shell.href("/admin/center-crm/setup/wizard")} className={`${crmPrimaryBtn} w-fit min-w-[250px]`}>
           {zh ? "建立第一間中心" : "Set up first centre"}
         </Link>
         <div className="grid gap-4 md:grid-cols-3">

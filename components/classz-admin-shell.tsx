@@ -21,7 +21,7 @@ function initials(name?: string) {
 export function ClasszAdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || ""
   const crmWorkspace =
-    /^\/admin\/center-crm\/\d+(?:\/|$)/.test(pathname) || pathname === "/admin/center-crm/setup"
+    /^\/admin\/center-crm\/\d+(?:\/|$)/.test(pathname) || pathname === "/admin/center-crm/setup" || pathname.startsWith("/admin/center-crm/setup/")
   const router = useRouter()
   const { locale, setLocale, t } = useLanguage()
   const zh = locale === "zh-TW"
