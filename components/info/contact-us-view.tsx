@@ -5,7 +5,7 @@ import Link from "next/link"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
-import { Mail, Phone, MapPin } from "lucide-react"
+import { ArrowRight, Heart, Home, Network } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 
 // API Base URL - Update this to match your backend URL
@@ -40,7 +40,6 @@ const getApiBaseUrl = () => {
 const API_BASE_URL = getApiBaseUrl()
 
 export function ContactUsView({ children }: { children?: React.ReactNode }) {
-  const { t } = useLanguage()
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -182,174 +181,152 @@ export function ContactUsView({ children }: { children?: React.ReactNode }) {
     }
   }
 
+  const fieldClass =
+    "w-full rounded-xl border border-[#DADADA] bg-white px-4 text-base text-[#222] placeholder:text-[#B0B0B0] focus:outline-none focus:ring-2 focus:ring-[#0ABAB5]"
+
   return (
-    <main className="min-h-screen bg-white font-sans text-slate-900 selection:bg-teal-100">
+    <main className="min-h-screen bg-white font-sans text-[#222]">
       <Navbar />
-      {/* Hero */}
-      <section className="relative w-full h-[600px] md:h-[720px] overflow-hidden bg-black">
-        {/* Background Image - full width, accepts slight vertical crop */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/headerContactUs.png')" }}
+      <section className="mx-auto flex max-w-[1080px] flex-col items-center px-6 pb-10 pt-16 text-center">
+        <h1 className="text-4xl font-[590] tracking-tight md:text-5xl">We’re here to help.</h1>
+        <p className="mt-4 max-w-2xl text-base text-[#5E5E5E] md:text-lg">
+          Whether you’re a parent, educator, or learning centre, send us a message and our team will guide you.
+        </p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/member/contact-hero.jpg"
+          alt=""
+          className="mt-8 h-auto w-full max-w-[960px] rounded-3xl object-cover"
         />
-
-        {/* Dark Overlay */}
-        <div className="pointer-events-none absolute inset-0 bg-black/55 md:bg-black/45" />
-
-        {/* Content overlay */}
-        <div className="relative z-10 h-full flex items-center justify-center">
-          <div className="max-w-[1280px] mx-auto w-full px-4 sm:px-6 md:px-10 text-center">
-            <h1 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold drop-shadow-lg">{t("contactPage.hero.title")}</h1>
-          </div>
-        </div>
       </section>
 
-      {/* Intro */}
-      <section className="py-16 border-b border-[#E9E9E9]">
-        <div className="max-w-[860px] w-full mx-auto px-6 md:px-10 space-y-6">
-          <div>
-            <h2 className="text-3xl md:text-[32px] font-semibold text-[#111929]">{t("contactPage.intro.title")}</h2>
-            <p className="text-[#111929] text-base font-semibold mt-3">
-              {t("contactPage.intro.subtitle")}
-            </p>
+      <section className="mx-auto max-w-[760px] px-6 pb-16">
+        <h2 className="text-center text-2xl font-[590] md:text-[32px]">Tell us what you need</h2>
+        <p className="mt-3 text-sm text-[#5E5E5E]">We usually respond within a few working days.</p>
+        <div className="mt-10 grid gap-8 text-center sm:grid-cols-3">
+          <div className="flex flex-col items-center gap-3">
+            <Home className="size-7" strokeWidth={1.5} />
+            <p className="text-lg font-[590]">Email us</p>
+            <a href="mailto:theclasszclassz@gmail.com" className="text-sm text-[#5E5E5E]">
+              theclasszclassz@gmail.com
+            </a>
           </div>
-          <p className="text-sm md:text-base text-[#485A69] leading-[1.6]">
-            {t("contactPage.intro.description")}
-          </p>
-        </div>
-      </section>
-
-      {/* Form Card */}
-      <section className="py-14">
-        <div className="max-w-[1180px] w-full mx-auto px-4 md:px-6">
-          <div className="bg-white border border-[rgba(229,231,235,0.7)] shadow-[0_24px_60px_rgba(0,0,0,0.06)] rounded-[28px] p-6 md:p-10">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <FormField 
-                id="name" 
-                label={t("contactPage.form.name.label")} 
-                placeholder={t("contactPage.form.name.placeholder")}
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                required
-              />
-              <FormField 
-                id="email" 
-                label={t("contactPage.form.email.label")} 
-                type="email" 
-                placeholder={t("contactPage.form.email.placeholder")}
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                required
-              />
-              <FormSelect 
-                id="category" 
-                label={t("contactPage.form.category.label")} 
-                placeholder={t("contactPage.form.category.placeholder")}
-                value={formData.category}
-                onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              />
-              <FormSelect 
-                id="priority" 
-                label={t("contactPage.form.priority.label")} 
-                placeholder={t("contactPage.form.priority.placeholder")}
-                value={formData.priority}
-                onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
-                isPriority={true}
-              />
-              <FormTextArea 
-                id="description" 
-                label={t("contactPage.form.description.label")} 
-                placeholder={t("contactPage.form.description.placeholder")}
-                value={formData.description}
-                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                required
-              />
-              
-              {/* Status Messages */}
-              {submitStatus.type && (
-                <div className={`p-4 rounded-lg ${
-                  submitStatus.type === 'success' 
-                    ? 'bg-green-50 text-green-800 border border-green-200' 
-                    : 'bg-red-50 text-red-800 border border-red-200'
-                }`}>
-                  {submitStatus.message}
-                </div>
-              )}
-
-              <div className="flex justify-center pt-2">
-                <Button 
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="min-w-[140px] bg-[#0ABAB5] hover:bg-[#00b3a3] text-white rounded-full h-11 text-base disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? "Submitting..." : t("contactPage.form.submit")}
-                </Button>
-              </div>
-            </form>
+          <div className="flex flex-col items-center gap-3">
+            <Heart className="size-7" strokeWidth={1.5} />
+            <p className="text-lg font-[590]">Call us</p>
+            <a href="tel:+85212345678" className="text-sm text-[#5E5E5E]">
+              +852 1234 5678
+            </a>
+          </div>
+          <div className="flex flex-col items-center gap-3">
+            <Network className="size-7" strokeWidth={1.5} />
+            <p className="text-lg font-[590]">Working hours</p>
+            <p className="text-sm text-[#5E5E5E]">Mon–Sun · 08:00–19:00</p>
           </div>
         </div>
+
+        <form onSubmit={handleSubmit} className="mt-10 space-y-4">
+          <label className="block">
+            <span className="sr-only">Enter your full name</span>
+            <input
+              id="name"
+              name="name"
+              required
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              placeholder="Enter your full name"
+              className={`${fieldClass} h-12`}
+            />
+          </label>
+          <label className="block">
+            <span className="sr-only">Email</span>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              placeholder="name@example.com"
+              className={`${fieldClass} h-12`}
+            />
+          </label>
+          <FormSelect
+            id="category"
+            label="Parent, educator, or learning centre"
+            placeholder="Parent, educator, or learning centre"
+            value={formData.category}
+            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+          />
+          <FormSelect
+            id="priority"
+            label="Select a priority"
+            placeholder="Select a priority"
+            value={formData.priority}
+            onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
+            isPriority={true}
+          />
+          <label className="block">
+            <span className="sr-only">Tell us how we can help</span>
+            <textarea
+              id="description"
+              name="description"
+              required
+              rows={5}
+              value={formData.description}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              placeholder="Tell us how we can help"
+              className={`${fieldClass} py-3`}
+            />
+          </label>
+          {submitStatus.type ? (
+            <div
+              className={`rounded-lg p-4 ${
+                submitStatus.type === "success"
+                  ? "border border-green-200 bg-green-50 text-green-800"
+                  : "border border-red-200 bg-red-50 text-red-800"
+              }`}
+            >
+              {submitStatus.message}
+            </div>
+          ) : null}
+          <div className="flex justify-center pt-2">
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="h-11 rounded-full bg-[#0ABAB5] px-6 text-base text-white hover:bg-[#00b3a3] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isSubmitting ? "Submitting..." : "Submit request"}
+              <ArrowRight className="ml-2 size-4" />
+            </Button>
+          </div>
+        </form>
       </section>
 
-      {/* Quick Help */}
-      <section className="pb-20">
-        <div className="max-w-[960px] w-full mx-auto px-6 md:px-10 space-y-4">
-          <h3 className="text-2xl font-semibold text-[#111929]">{t("contactPage.quick.title")}</h3>
-          <p className="text-sm md:text-base text-[#485A69]">{t("contactPage.quick.subtitle")}</p>
-          <ul className="space-y-2 text-sm md:text-base text-[#00A3A0] font-semibold">
-            <li>
-              <Link href="/faqs" className="hover:underline">
-                {t("contactPage.quick.linkFaqs")}
-              </Link>{" "}
-              <span className="text-[#485A69] font-normal">{t("contactPage.quick.linkFaqsDesc")}</span>
-            </li>
-            <li>
-              <Link href="/partnership" className="hover:underline">
-                {t("contactPage.quick.linkCentres")}
-              </Link>{" "}
-              <span className="text-[#485A69] font-normal">{t("contactPage.quick.linkCentresDesc")}</span>
-            </li>
-          </ul>
+      <section className="mx-auto max-w-[760px] px-6 pb-20 text-center">
+        <h2 className="text-2xl font-[590] md:text-[32px]">Need a faster answer?</h2>
+        <p className="mt-3 text-sm text-[#5E5E5E] md:text-base">Browse the most common questions before submitting a request.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link href="/faqs?audience=parent" className="inline-flex h-11 items-center rounded-full bg-[#0ABAB5] px-6 text-sm font-[590] text-white">
+            Parent FAQs
+          </Link>
+          <Link href="/faqs?audience=centre" className="inline-flex h-11 items-center rounded-full border border-[#222] bg-white px-6 text-sm font-[590] text-[#222]">
+            Centre FAQs
+          </Link>
         </div>
+        <p className="mx-auto mt-6 max-w-xl text-sm text-[#5E5E5E]">
+          Need help with a booked class? Parents cannot cancel directly. Submit an exceptional-circumstances request for ClassZ CS review.
+        </p>
+        <Link
+          href="/cancellation-review"
+          className="mt-4 inline-flex h-11 items-center rounded-full bg-[#0ABAB5] px-6 text-sm font-[590] text-white"
+        >
+          Request cancellation review
+        </Link>
       </section>
       {children}
       <Footer />
     </main>
-  )
-}
-
-function FormField({
-  id,
-  label,
-  placeholder,
-  type = "text",
-  value,
-  onChange,
-  required = false,
-}: {
-  id: string
-  label: string
-  placeholder: string
-  type?: string
-  value?: string
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
-  required?: boolean
-}) {
-  return (
-    <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-medium text-[#111929]">
-        {label} {required && <span className="text-red-500">*</span>}
-      </label>
-      <input
-        id={id}
-        name={id}
-        type={type}
-        value={value}
-        onChange={onChange}
-        required={required}
-        className="w-full h-12 px-4 rounded-[12px] border border-[#EFF1F3] bg-[#F9FBFD] text-[#292929] placeholder:text-[#B0B7C3] focus:outline-none focus:ring-2 focus:ring-[#0ABAB5] focus:border-transparent"
-        placeholder={placeholder}
-      />
-    </div>
   )
 }
 
@@ -392,8 +369,8 @@ function FormSelect({
   const options = getOptions()
 
   return (
-    <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-medium text-[#111929]">
+    <div>
+      <label htmlFor={id} className="sr-only">
         {label}
       </label>
       <div className="relative">
@@ -402,7 +379,7 @@ function FormSelect({
           name={id}
           value={value || ""}
           onChange={onChange}
-          className="w-full h-12 px-4 pr-10 rounded-[12px] border border-[#EFF1F3] bg-[#F9FBFD] text-[#292929] placeholder:text-[#B0B7C3] focus:outline-none focus:ring-2 focus:ring-[#0ABAB5] focus:border-transparent appearance-none"
+          className="h-12 w-full appearance-none rounded-xl border border-[#DADADA] bg-white px-4 pr-10 text-base text-[#222] focus:outline-none focus:ring-2 focus:ring-[#0ABAB5]"
         >
           <option value="" disabled>
             {placeholder}
@@ -424,40 +401,6 @@ function FormSelect({
         </select>
         <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#B0B7C3]">▾</span>
       </div>
-    </div>
-  )
-}
-
-function FormTextArea({
-  id,
-  label,
-  placeholder,
-  value,
-  onChange,
-  required = false,
-}: {
-  id: string
-  label: string
-  placeholder: string
-  value?: string
-  onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void
-  required?: boolean
-}) {
-  return (
-    <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-medium text-[#111929]">
-        {label} {required && <span className="text-red-500">*</span>}
-      </label>
-      <textarea
-        id={id}
-        name={id}
-        rows={6}
-        value={value}
-        onChange={onChange}
-        required={required}
-        className="w-full px-4 py-3 rounded-[12px] border border-[#EFF1F3] bg-[#F9FBFD] text-[#292929] placeholder:text-[#B0B7C3] focus:outline-none focus:ring-2 focus:ring-[#0ABAB5] focus:border-transparent"
-        placeholder={placeholder}
-      />
     </div>
   )
 }
