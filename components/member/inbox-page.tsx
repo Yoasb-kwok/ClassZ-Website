@@ -6,24 +6,11 @@ import { ArrowLeft, Send } from "lucide-react";
 import { PublicPage } from "@/components/member/chrome";
 import { ClassAnnouncementsCard } from "@/components/member/announcement-cards";
 
-const THREAD = {
-  name: "AAA Art Centre",
-  kind: "Private conversation",
-  date: "25 Oct",
-  role: "Centre",
-  note: "Messages are private between you and this centre.",
-  message: "Hello! How can we help with your booking?",
-};
-
 export function InboxPage() {
   const [tab, setTab] = useState<"chats" | "announcements">("chats");
   const [query, setQuery] = useState("");
   const [draft, setDraft] = useState("");
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return true;
-    return THREAD.name.toLowerCase().includes(q);
-  }, [query]);
+  const visible = useMemo(() => query.trim().length === 0, [query]);
 
   return (
     <PublicPage>
@@ -61,23 +48,12 @@ export function InboxPage() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="e.g. AAA Art Centre"
+              placeholder=""
               className="min-h-[58px] rounded-xl border border-[#DADADA] px-4 text-base placeholder:text-[#B0B0B0] focus:outline-none focus:ring-2 focus:ring-[#0ABAB5]"
             />
           </label>
           {tab === "chats" && visible ? (
-            <button type="button" className="flex items-center gap-5 py-8 text-left">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/member/aaa-art-centre.png" alt="" width={50} height={50} className="size-[50px] rounded-full object-cover" />
-              <span>
-                <span className="block text-base font-[590] text-[#222]">{THREAD.name}</span>
-                <span className="block text-sm font-[590] text-[#222]">{THREAD.kind}</span>
-                <span className="mt-1 flex gap-2.5 text-xs text-[#5E5E5E]">
-                  <span>{THREAD.date}</span>
-                  <span>{THREAD.role}</span>
-                </span>
-              </span>
-            </button>
+            <p className="py-8 text-sm text-[#717171]">No past conversations yet.</p>
           ) : null}
         </section>
         <div className="hidden w-px bg-[#DADADA] lg:block" aria-hidden />
@@ -88,22 +64,8 @@ export function InboxPage() {
             </div>
           ) : (
             <>
-              <div>
-                <div className="flex items-center gap-4 px-4 pb-5 pt-5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/member/aaa-art-centre.png" alt="" width={50} height={50} className="size-[50px] rounded-full object-cover" />
-                  <div>
-                    <p className="text-base font-[510] leading-7 text-black">{THREAD.name}</p>
-                    <p className="text-xs leading-normal text-[#7A7A7A]">{THREAD.note}</p>
-                  </div>
-                </div>
-                <div className="h-px bg-[#E0E0E0]" />
-                <div className="px-8 py-4">
-                  <div className="max-w-[620px] rounded-xl bg-[#F5F5F5] px-3 py-2">
-                    <p className="text-base leading-6 text-[#222]">{THREAD.message}</p>
-                    <p className="mt-1.5 text-xs leading-[18px] text-[#5E5E5E]">{THREAD.name}</p>
-                  </div>
-                </div>
+              <div className="px-8 py-8">
+                <p className="text-sm text-[#717171]">No past conversations yet.</p>
               </div>
               <form
                 className="flex items-end gap-4 p-8"

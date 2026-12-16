@@ -4,7 +4,7 @@ import { generateMetadata } from "@/lib/metadata";
 export const metadata = generateMetadata({
   title: "Request details",
   description: "Your request and its latest update.",
-  url: "/account/requests/CZ-CS-1048",
+  url: "/account/requests",
 });
 
 export default function Page() {

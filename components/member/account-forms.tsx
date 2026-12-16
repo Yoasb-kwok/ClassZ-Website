@@ -78,11 +78,7 @@ export function MyRequestsPage() {
         <PrimaryButton className="h-12 w-[220px]" onClick={() => router.push("/account/requests/new")}>
           New request
         </PrimaryButton>
-        <Link href="/account/requests/CZ-CS-1048" className="flex w-full flex-col gap-2 rounded-xl border border-[#E0E0E0] bg-white p-6 text-left">
-          <span className="text-base font-[590] leading-6 text-[#222]">CZ-CS-1048 · Watercolour Wonders</span>
-          <span className="text-base leading-6 text-[#222]">Oscar Chan · Cancellation request</span>
-          <span className="text-xs leading-[18px] text-[#5E5E5E]">View status and request history</span>
-        </Link>
+        <p className="text-sm text-[#717171]">No content yet.</p>
       </CardFrame>
     </MemberShell>
   );
@@ -105,7 +101,7 @@ export function NewRequestPage() {
           className="flex w-full flex-col gap-[18px]"
           onSubmit={(e) => {
             e.preventDefault();
-            router.push("/account/requests/CZ-CS-1048");
+            router.push("/account/requests");
           }}
         >
           <TextField label="Subject *" placeholder="e.g. Help with my booking" required value={subject} onChange={setSubject} />
@@ -133,9 +129,7 @@ export function RequestDetailsPage() {
     <MemberShell active="requests">
       <CardFrame>
         <PageIntro title="Request details" body="Your request and its latest update." />
-        <h2 className="text-[22px] font-[590] leading-[30px] text-[#222]">Request CZ-CS-1048</h2>
-        <p className="text-base font-[590] leading-6 text-[#222]">Submitted</p>
-        <p className="text-base leading-6 text-[#222]">Cancellation request for Watercolour Wonders.</p>
+        <p className="text-sm text-[#717171]">No content yet.</p>
         <p className="text-sm leading-5 text-[#5E5E5E]">
           Updates appear here after the ClassZ team reviews your request. Refund decisions are made by the ClassZ team.
         </p>
@@ -163,7 +157,6 @@ export function BillingPage() {
           <SecondaryButton className="w-[260px]">Payment methods</SecondaryButton>
         </div>
         <h2 className="text-[22px] font-[590] leading-[30px] text-[#222]">Zing balance</h2>
-        <p className="text-base leading-6 text-[#222]">0 Zing</p>
         <p className="text-sm leading-5 text-[#5E5E5E]">
           Memberships and Zing purchases are not available yet. You can continue booking individual programmes.
         </p>
@@ -311,12 +304,12 @@ export function EditChildProfilePage() {
             router.push("/account/children");
           }}
         >
-          <TextField label="Full name *" placeholder="e.g. Oscar Chan" required value={name} onChange={setName} />
-          <TextField label="Date of birth *" placeholder="e.g. 2019-03-10" required value={dob} onChange={setDob} />
-          <TextField label="Guardian contact number" placeholder="e.g. 9123 4567" value={phone} onChange={setPhone} />
+          <TextField label="Full name *" placeholder="" required value={name} onChange={setName} />
+          <TextField label="Date of birth *" placeholder="" required value={dob} onChange={setDob} />
+          <TextField label="Guardian contact number" placeholder="" value={phone} onChange={setPhone} />
           <TextField
             label="Learning support information (optional)"
-            placeholder="e.g. Benefits from a quiet space"
+            placeholder=""
             multiline
             value={support}
             onChange={setSupport}
@@ -340,28 +333,12 @@ export function EditChildProfilePage() {
   );
 }
 
-const RECEIPT = [
-  ["Transaction ID", "CZ-20260802-001"],
-  ["Payment date", "2 Aug 2026"],
-  ["Student", "Oscar Chan"],
-  ["Programme", "Watercolour Wonders · Group A"],
-  ["Status", "Payment successful"],
-  ["Paid", "HK$880"],
-  ["ClassZ fee", "HK$80 · included"],
-];
-
 export function TransactionDetailsPage() {
   return (
     <MemberShell active={null}>
       <div className="flex w-full max-w-[600px] flex-col gap-5 rounded-2xl bg-white p-8">
         <h1 className="text-[32px] font-[590] leading-10 text-[#222]">Transaction details</h1>
-        {RECEIPT.map(([label, value]) => (
-          <div key={label} className="flex gap-4 text-[#222]">
-            <p className="w-[180px] shrink-0 text-sm leading-6">{label}</p>
-            <p className="text-base leading-6">{value}</p>
-          </div>
-        ))}
-        <p className="text-sm leading-6 text-[#222]">The included fee is part of the paid total; it is not charged again.</p>
+        <p className="text-sm text-[#717171]">No transactions found.</p>
         <Link href="/account/transactions" className="flex w-full items-center justify-center rounded-lg bg-[#222] py-3.5 text-base font-[590] text-white">
           Close
         </Link>
@@ -376,16 +353,7 @@ export function PromotionDetailsPage() {
     <MemberShell active={null}>
       <div className="flex w-full max-w-[600px] flex-col gap-5 rounded-2xl bg-white p-8">
         <h1 className="text-[32px] font-[590] leading-10 text-[#222]">Promotion details</h1>
-        <p className="text-2xl font-[590] leading-6 text-[#222]">HK$15 off</p>
-        <div className="text-base leading-6 text-[#222]">
-          <p>Valid until 31 Dec 2026</p>
-          <p>Minimum spend HK$300</p>
-          <p>Selected centres only · AAA Art Centre</p>
-        </div>
-        <p className="text-sm leading-6 text-[#222]">Apply this promotion to the booking at checkout.</p>
-        <Link href="/booking/confirm" className="flex w-full items-center justify-center rounded-lg bg-[#222] py-3.5 text-base font-[590] text-white">
-          Use promotion
-        </Link>
+        <p className="text-sm text-[#717171]">No promotion codes available yet.</p>
         <Link href="/account/billing" className="flex w-full items-center justify-center rounded-lg bg-[#222] py-3.5 text-base font-[590] text-white">
           Close
         </Link>

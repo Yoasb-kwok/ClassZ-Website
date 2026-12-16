@@ -3,7 +3,7 @@ import { generateMetadata } from "@/lib/metadata";
 
 export const metadata = generateMetadata({
   title: "Class announcements",
-  description: "Watercolour Wonders · Group A",
+  description: "Class announcements",
   url: "/class-announcements",
 });
 

@@ -92,7 +92,7 @@ export function MemberSidebar({ active }: { active?: MemberNavKey | null }) {
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
   const session = typeof window !== "undefined" ? getClasszSession() : null;
-  const name = session?.user.name?.trim() || "Emily Chan";
+  const name = session?.user.name?.trim() || "";
 
   return (
     <aside className={`shrink-0 ${collapsed ? "w-[72px]" : "w-full md:w-[272px]"}`}>
@@ -139,17 +139,10 @@ export function MemberSidebar({ active }: { active?: MemberNavKey | null }) {
             collapsed ? "justify-center px-2" : ""
           }`}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/member/emily-avatar.png"
-            alt=""
-            width={40}
-            height={40}
-            className="size-10 shrink-0 rounded-full object-cover"
-          />
+          <span className="size-10 shrink-0 rounded-full bg-[#EBEBEB]" aria-hidden />
           {collapsed ? null : (
             <span className="min-w-0">
-              <span className="block truncate text-sm font-[590] leading-5 text-[#222]">{name}</span>
+              {name ? <span className="block truncate text-sm font-[590] leading-5 text-[#222]">{name}</span> : null}
               <span className="block text-xs leading-5 text-[#5E5E5E]">Your account</span>
             </span>
           )}

@@ -63,6 +63,7 @@ const TILES: Array<{
 export function AccountSettingsPage() {
   const router = useRouter();
   const [summary, setSummary] = useState<Summary | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let alive = true;
@@ -72,19 +73,24 @@ export function AccountSettingsPage() {
       })
       .catch(() => {
         if (alive) setSummary(null);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
       });
     return () => {
       alive = false;
     };
   }, []);
 
-  const name = summary?.name?.trim() || "Emily Chan";
-  const photo = summary?.photo_url ? resolveUploadUrl(summary.photo_url) : "/member/emily-chan.jpg";
-  const stats = [
-    { value: summary?.children_count ?? 2, label: "Children" },
-    { value: summary?.bookings_count ?? 38, label: "Bookings" },
-    { value: summary?.years_on_classz ?? 3, label: "Years on ClassZ" },
-  ];
+  const name = summary?.name?.trim() || "";
+  const photo = summary?.photo_url ? resolveUploadUrl(summary.photo_url) : "";
+  const stats = summary
+    ? [
+        { value: summary.children_count, label: "Children" },
+        { value: summary.bookings_count, label: "Bookings" },
+        { value: summary.years_on_classz, label: "Years on ClassZ" },
+      ]
+    : [];
 
   return (
     <MemberShell active="settings">
@@ -96,8 +102,9 @@ export function AccountSettingsPage() {
         <div className="flex flex-col gap-6 border-b border-[#E0E0E0] pb-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-h-[150px] flex-1 flex-col justify-between gap-6 py-4">
             <div>
-              <p className="text-[22px] font-[590] text-black">Hello, {name}!</p>
-              <p className="mt-2 text-sm text-[#5E5E5E]">Hong Kong</p>
+              {loading ? <p className="text-sm text-[#717171]">Loading…</p> : null}
+              {!loading && !summary ? <p className="text-sm text-[#717171]">Could not load this page.</p> : null}
+              {name ? <p className="text-[22px] font-[590] text-black">Hello, {name}!</p> : null}
             </div>
             <div className="flex items-stretch gap-2">
               {stats.map((stat, i) => (
@@ -112,8 +119,12 @@ export function AccountSettingsPage() {
             </div>
           </div>
           <Link href="/account/profile" className="relative size-[150px] shrink-0 self-center" aria-label="Personal details">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo || "/member/emily-chan.jpg"} alt="" className="size-[150px] rounded-full object-cover" />
+            {photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={photo} alt="" className="size-[150px] rounded-full object-cover" />
+            ) : (
+              <span className="block size-[150px] rounded-full bg-[#EBEBEB]" aria-hidden />
+            )}
             <span className="absolute bottom-0 right-0 flex size-[30px] items-center justify-center rounded-full bg-[#0ABAB5] shadow-[0_5px_4px_rgba(0,0,0,0.12)]">
               <Pencil className="size-4 text-white" strokeWidth={2} />
             </span>

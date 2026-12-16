@@ -1,30 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { PublicPage, SecondaryButton } from "@/components/member/chrome";
-
-const ITEMS = [
-  {
-    title: "Your lesson schedule",
-    body: "View dates and details for your family.",
-    href: "/schedule",
-  },
-  {
-    title: "AAA Art Centre",
-    body: "Open your private conversation.",
-    href: "/inbox",
-  },
-  {
-    title: "New learning record",
-    body: "Read Oscar’s latest learning record.",
-    href: "/account/academic",
-  },
-  {
-    title: "Request update",
-    body: "Check your cancellation request.",
-    href: "/account/requests/CZ-CS-1048",
-  },
-];
 
 export function NotificationsPage() {
   return (
@@ -38,17 +14,7 @@ export function NotificationsPage() {
               Preferences
             </SecondaryButton>
           </div>
-          {ITEMS.map((item) => (
-            <Link
-              key={item.title}
-              href={item.href}
-              className="flex flex-col gap-2 rounded-xl border border-[#E0E0E0] bg-white p-6 text-left"
-            >
-              <span className="text-base font-[590] leading-6 text-[#222]">{item.title}</span>
-              <span className="text-base leading-6 text-[#222]">{item.body}</span>
-              <span className="text-xs leading-[18px] text-[#5E5E5E]">View details</span>
-            </Link>
-          ))}
+          <p className="text-sm text-[#717171]">No content yet.</p>
         </section>
         <section className="flex max-w-[836px] flex-1 flex-col gap-6 px-0 lg:px-8">
           <h2 className="text-[22px] font-[590] leading-[30px] text-[#222]">Stay up to date</h2>
