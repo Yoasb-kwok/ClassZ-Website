@@ -1,49 +1,21 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { LogOut, Trash2 } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { useLanguage } from "@/components/language-provider";
-import { clearClasszSession, getClasszSession } from "@/lib/classz-auth";
+import { MemberSidebar, type MemberNavKey } from "@/components/member/chrome";
 
 /**
- * ADR-006 D9 — the Profile section's own in-page sidebar (figma 2909
- * "Profile-about_me"): About me / Child profile / Transactions / Favorites +
- * Help centre / Delete account / Log Out. Those last three are LINKS to the
- * existing surfaces — this build does not modify them.
- *
- * The four section icons are the user-supplied capture SVGs (figma prompt/
- * 2909/icon, served from /icons/profile) — profile-circle, cup,
- * empty-wallet, heart — 19px, stroke #222222.
+ * Profile pages keep their existing routes. The in-page navigation matches
+ * the newer account sidebar (Discover through Settings). Delete account and
+ * log out live on Account settings.
  */
 
-const NAV_ITEMS = [
-  {
-    key: "about",
-    href: "/account/profile",
-    labelKey: "account.sidebar.aboutMe",
-    icon: "/icons/profile/profile-circle.svg",
-  },
-  {
-    key: "children",
-    href: "/account/children",
-    labelKey: "account.sidebar.childProfile",
-    icon: "/icons/profile/cup.svg",
-  },
-  {
-    key: "transactions",
-    href: "/account/transactions",
-    labelKey: "account.sidebar.transactions",
-    icon: "/icons/profile/empty-wallet.svg",
-  },
-  {
-    key: "favorites",
-    href: "/account/favorites",
-    labelKey: "account.sidebar.favorites",
-    icon: "/icons/profile/heart.svg",
-  },
-] as const;
+const ACTIVE: Record<"about" | "children" | "transactions" | "favorites", MemberNavKey | null> = {
+  about: null,
+  children: "children",
+  transactions: null,
+  favorites: "favourites",
+};
 
 export function ProfileShell({
   active,
@@ -52,74 +24,11 @@ export function ProfileShell({
   active: "about" | "children" | "transactions" | "favorites";
   children: React.ReactNode;
 }) {
-  const router = useRouter();
-  const { t } = useLanguage();
-  const session = typeof window !== "undefined" ? getClasszSession() : null;
-  const initial = (session?.user.name || "P").slice(0, 1).toUpperCase();
-
   return (
     <main className="min-h-screen bg-white text-ink">
       <Navbar />
-      <div className="mx-auto flex w-full max-w-[1440px] flex-row items-stretch px-6 py-10 md:px-12 lg:px-16">
-        {/* In-page profile sidebar — NOT the hamburger menu. Fixed height
-            (the capture's ~622px) so the Delete/Log Out block sits at the
-            SAME position on every profile page, not drifting with content */}
-        <aside className="flex w-full flex-col md:h-[620px] md:w-[240px]">
-          <p className="mb-4 text-[22px] font-[weight:590] leading-[26px]">
-            {t("account.sidebar.title")}
-          </p>
-          <nav
-            aria-label={t("account.sidebar.title")}
-            className="flex flex-col gap-5"
-          >
-            {NAV_ITEMS.map(({ key, href, labelKey, icon }) => {
-              const isActive = active === key;
-              return (
-                <a
-                  key={key}
-                  href={href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`flex items-center gap-3 rounded-[8px] px-3 py-3 text-[14px] leading-[17px] transition-colors ${
-                    isActive
-                      ? "bg-[#F5F5F5] text-[#222222]"
-                      : "text-[#222222] hover:bg-[#F5F5F5]"
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={icon}
-                    alt=""
-                    width={19}
-                    height={19}
-                    className="h-[19px] w-[19px] shrink-0"
-                  />
-                  {t(labelKey)}
-                </a>
-              );
-            })}
-          </nav>
-
-          <div className="mt-auto flex flex-col gap-5 border-t border-[#EBEBEB] pt-5">
-            <a
-              href="/delete-account"
-              className="flex items-center gap-3 rounded-[8px] px-3 py-2.5 text-[15px] leading-[18px] text-brand-coral transition-colors hover:bg-[#F5F5F5]"
-            >
-              <Trash2 className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-              {t("account.sidebar.deleteAccount")}
-            </a>
-            <button
-              type="button"
-              onClick={() => {
-                clearClasszSession();
-                router.push("/");
-              }}
-              className="flex items-center gap-3 rounded-[8px] px-3 py-2.5 text-left text-[15px] leading-[18px] text-ink transition-colors hover:bg-[#F5F5F5]"
-            >
-              <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-              {t("account.sidebar.logOut")}
-            </button>
-          </div>
-        </aside>
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-stretch px-6 py-6 md:flex-row md:px-12 lg:px-16">
+        <MemberSidebar active={ACTIVE[active]} />
 
         {/* div (not <section>) — globals.css gives every <section>
             overflow-x: clip, which would horizontally clip the card's

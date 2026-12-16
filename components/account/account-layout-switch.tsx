@@ -20,13 +20,30 @@ const PROFILE_PATHS = [
   "/account/favorites",
 ]
 
+/** Designed account screens render without the ZPassport shell or a login redirect. */
+const OPEN_ACCOUNT_UI = [
+  "/account/settings",
+  "/account/requests",
+  "/account/billing",
+  "/account/language",
+  "/account/notification-preferences",
+  "/account/promotions",
+  "/account/children/edit",
+]
+
+function isOpenAccountUi(pathname: string) {
+  if (OPEN_ACCOUNT_UI.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return true
+  return /^\/account\/transactions\/[^/]+/.test(pathname)
+}
+
 export function AccountLayoutSwitch({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || ""
   const router = useRouter()
   const [checked, setChecked] = useState(false)
-  const isProfileSection = PROFILE_PATHS.some(
-    (p) => pathname === p || pathname.startsWith(`${p}/`),
-  )
+  const isOpen = isOpenAccountUi(pathname)
+  const isProfileSection =
+    !isOpen &&
+    PROFILE_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`))
 
   useEffect(() => {
     if (!isProfileSection) return
@@ -39,9 +56,11 @@ export function AccountLayoutSwitch({ children }: { children: React.ReactNode })
       router.replace("/admin")
       return
     }
-    setChecked(true)
+    const frame = requestAnimationFrame(() => setChecked(true))
+    return () => cancelAnimationFrame(frame)
   }, [isProfileSection, pathname, router])
 
+  if (isOpen) return <>{children}</>
   if (!isProfileSection) {
     return <StudentAccountGate>{children}</StudentAccountGate>
   }
