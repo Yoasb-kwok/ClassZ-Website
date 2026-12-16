@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useLanguage } from "@/components/language-provider"
-import { Bars, CrmScreen, CrmTitle, crmPrimaryBtn, crmSecondaryBtn, fieldClass, metricCard, panel, tx } from "@/components/admin/center-crm/screens/ui"
+import { CrmScreen, CrmTitle, crmPrimaryBtn, crmSecondaryBtn, dash, fieldClass, metricCard, noFinance, panel, tx } from "@/components/admin/center-crm/screens/ui"
 
 const TIERS = [
   { id: "boost", name: "Boost", price: "HK$99 / 14 days", place: "Programme rank", summary: "Improve programme rank" },
@@ -28,7 +28,7 @@ export function PromotionsScreen() {
         <section className={panel}>
           <h2 className="text-[16px] font-[590] leading-[22px]">{tx(zh, "Programme", "課程")}</h2>
           <p className="mt-2 text-[12px] leading-4 text-[#5b716d]">{tx(zh, "Published programme", "已刊登課程")}</p>
-          <input className={`${fieldClass} mt-2`} readOnly value="Watercolour Wonders" />
+          <input className={`${fieldClass} mt-2`} readOnly value="" placeholder={dash} />
         </section>
         <div className="grid gap-4 lg:grid-cols-3">
           {TIERS.map((item) => (
@@ -45,7 +45,7 @@ export function PromotionsScreen() {
         <section className={panel}>
           <h2 className="text-[16px] font-[590] leading-[22px]">{tx(zh, "Order summary", "訂單摘要")}</h2>
           <dl className="mt-3 grid gap-2 text-[14px] leading-5 sm:grid-cols-[160px_1fr]">
-            <dt className="text-[#5b716d]">{tx(zh, "Programme", "課程")}</dt><dd>Watercolour Wonders</dd>
+            <dt className="text-[#5b716d]">{tx(zh, "Programme", "課程")}</dt><dd>{dash}</dd>
             <dt className="text-[#5b716d]">{tx(zh, "Promotion", "推廣")}</dt><dd>{selected.name}</dd>
             <dt className="text-[#5b716d]">{tx(zh, "Total", "總額")}</dt><dd>{selected.price.split(" / ")[0]}</dd>
             <dt className="text-[#5b716d]">{tx(zh, "Placement", "位置")}</dt><dd>{selected.summary}</dd>
@@ -67,28 +67,15 @@ export function PromotionsScreen() {
         action={<button type="button" className={crmPrimaryBtn} onClick={() => setBuying(true)}>{tx(zh, "Buy promotion", "購買推廣")}</button>}
       />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat k={tx(zh, "Impressions", "曝光")} v="12,480" d="+24.2%" />
-        <Stat k={tx(zh, "Programme views", "課程瀏覽")} v="342" d="+16.8%" />
-        <Stat k={tx(zh, "Parent messages", "家長訊息")} v="28" d={tx(zh, "+7 this period", "本期 +7")} />
-        <Stat k={tx(zh, "Enrolments", "報名")} v="9" d="HK$88.78" />
+        <Stat k={tx(zh, "Impressions", "曝光")} />
+        <Stat k={tx(zh, "Programme views", "課程瀏覽")} />
+        <Stat k={tx(zh, "Parent messages", "家長訊息")} />
+        <Stat k={tx(zh, "Enrolments", "報名")} />
       </div>
-      <section className={`${panel} flex flex-wrap items-center gap-3`}>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-[18px] font-[590] leading-6">Golden Top · Watercolour Wonders</h2>
-          <p className="text-[14px] leading-5 text-[#5b716d]">Watercolour Wonders</p>
-        </div>
-        <span className="text-[12px] font-[510] text-[#c47b12]">{tx(zh, "3 days remaining", "尚餘 3 日")}</span>
-        <button type="button" className={crmPrimaryBtn} onClick={() => { setTier("golden"); setBuying(true) }}>{tx(zh, "Renew", "續期")}</button>
-      </section>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_320px]">
         <section className={panel}>
           <h2 className="text-[16px] font-[590] leading-[22px]">{tx(zh, "Promotion performance", "推廣表現")}</h2>
-          <div className="mt-4">
-            <Bars heights={[42, 64, 85, 112, 142, 168]} barClass="w-[46px] rounded-[5px]" />
-            <div className="mt-2 flex justify-between text-[12px] text-[#5b716d]">
-              {["May", "Jun", "Jul", "Aug", "Sep", "Oct"].map((month) => <span key={month}>{month}</span>)}
-            </div>
-          </div>
+          <p className="mt-4 text-[14px] leading-5 text-[#5b716d]">{noFinance(zh)}</p>
         </section>
         <section className={panel}>
           <h2 className="text-[16px] font-[590] leading-[22px]">{tx(zh, "Available tiers", "可選檔級")}</h2>
@@ -109,12 +96,11 @@ export function PromotionsScreen() {
   )
 }
 
-function Stat({ k, v, d }: { k: string; v: string; d: string }) {
+function Stat({ k }: { k: string }) {
   return (
     <section className={metricCard}>
       <p className="text-[12px] font-[510] leading-4 text-[#5b716d]">{k}</p>
-      <p className="text-[28px] font-[590] leading-[34px]">{v}</p>
-      <p className="text-[12px] font-[510] leading-4 text-[#0abab5]">{d}</p>
+      <p className="text-[28px] font-[590] leading-[34px]">{dash}</p>
     </section>
   )
 }

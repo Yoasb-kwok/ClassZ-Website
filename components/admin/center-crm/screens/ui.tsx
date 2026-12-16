@@ -157,15 +157,43 @@ export function Bars({ heights, barClass = "w-7" }: { heights: number[]; barClas
 
 export type CentrePhoto = { src: string; name: string }
 
-export const CENTRE_PHOTOS: CentrePhoto[] = [
-  { src: "/center-crm/photo-1.jpg", name: "Cover · Photo 1.jpg" },
-  { src: "/center-crm/photo-2.jpg", name: "Photo 2.jpg" },
-  { src: "/center-crm/photo-3.jpg", name: "Photo 3.jpg" },
-  { src: "/center-crm/photo-4.jpg", name: "Photo 4.jpg" },
-]
+export const dash = "—"
+
+export function noRecords(zh: boolean) {
+  return tx(zh, "No records yet", "尚無紀錄")
+}
+
+export function noFinance(zh: boolean) {
+  return tx(zh, "No enrolment or financial data yet.", "尚未有報名或財務資料。")
+}
+
+export function noPayout(zh: boolean) {
+  return tx(zh, "No group payout is waiting.", "尚未有待完成的小組撥款。")
+}
+
+export function noClasses(zh: boolean) {
+  return tx(zh, "No classes today.", "今日沒有課堂。")
+}
+
+export function noStaff(zh: boolean) {
+  return tx(zh, "No teaching staff yet.", "尚未有教學職員。")
+}
+
+export function noUpdates(zh: boolean) {
+  return tx(zh, "No messages or learning-record updates yet.", "尚未有訊息或學習紀錄更新。")
+}
+
+export function noAudit(zh: boolean) {
+  return tx(zh, "No audit entries in this range", "此日期沒有審計紀錄")
+}
+
+export function signedLabel(name: string) {
+  if (!name || name === "…" || name === "No centre yet" || name === "尚未有中心" || name === "No branch yet" || name === "尚未設定分店") return ""
+  return name
+}
 
 export function PhotoGallery({ zh }: { zh: boolean }) {
-  const [photos, setPhotos] = useState(CENTRE_PHOTOS)
+  const [photos, setPhotos] = useState<CentrePhoto[]>([])
   const [selected, setSelected] = useState(0)
 
   function move(index: number, dir: -1 | 1) {
@@ -199,6 +227,7 @@ export function PhotoGallery({ zh }: { zh: boolean }) {
         {tx(zh, "Upload photos", "上傳相片")}
         <input type="file" accept="image/jpeg,.jpg,.jpeg" className="sr-only" onChange={(event) => onUpload(event.target.files)} />
       </label>
+      {photos.length === 0 ? <p className="text-[14px] leading-5 text-[#5b716d]">{noRecords(zh)}</p> : null}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {photos.map((photo, index) => (
           <div key={`${photo.src}-${index}`} className="min-w-0">

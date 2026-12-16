@@ -4,14 +4,8 @@ import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { useLanguage } from "@/components/language-provider"
 import { useCrmShell } from "@/components/admin/center-crm/workspace-shell"
-import { CrmScreen, CrmTitle, crmSecondaryBtn, panel, tx } from "@/components/admin/center-crm/screens/ui"
+import { CrmScreen, CrmTitle, crmSecondaryBtn, dash, panel, signedLabel, tx } from "@/components/admin/center-crm/screens/ui"
 import { SetupWizard } from "@/components/admin/center-crm/screens/setup-wizard"
-
-const CENTRES = [
-  ["AAA Art Centre · Central", "Approved · 248 students · Marketplace live", "open"],
-  ["AAA Art Centre · Kowloon", "Approved · No enrolments yet", "open"],
-  ["AAA Art Centre · Sai Ying Pun", "Review pending · No enrolments yet · Publishing locked", "pending"],
-]
 
 export function CentresScreen() {
   const { locale } = useLanguage()
@@ -19,6 +13,7 @@ export function CentresScreen() {
   const shell = useCrmShell()
   const step = useSearchParams().get("step")
   const daily = shell.href(shell.centerId ? `/admin/center-crm/${shell.centerId}` : "/admin/center-crm/setup")
+  const centre = signedLabel(shell.centreName)
 
   if (step) return <SetupWizard initial={step} />
 
@@ -41,23 +36,17 @@ export function CentresScreen() {
       </section>
       <section className={panel}>
         <h2 className="text-[16px] font-[590] leading-[22px]">{tx(zh, "Your centres", "你的中心")}</h2>
-        <ul className="mt-3 flex flex-col gap-4">
-          {CENTRES.map((centre) => (
-            <li key={centre[0]} className="flex flex-wrap items-center gap-3">
-              <span className="min-w-0 flex-1">
-                <span className="block text-[14px] font-[590] leading-5">{centre[0]}</span>
-                <span className="block text-[12px] leading-4 text-[#5b716d]">{centre[1]}</span>
-              </span>
-              {centre[2] === "pending" ? (
-                <Link href={shell.href(shell.centerId ? `/admin/center-crm/${shell.centerId}/module/centres?step=pending` : "/admin/center-crm/setup/wizard?step=pending")} className={crmSecondaryBtn}>
-                  {tx(zh, "View submission", "查看提交")}
-                </Link>
-              ) : (
-                <Link href={daily} className={crmSecondaryBtn}>{tx(zh, "Open centre", "開啟中心")}</Link>
-              )}
-            </li>
-          ))}
-        </ul>
+        {centre ? (
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <span className="min-w-0 flex-1">
+              <span className="block text-[14px] font-[590] leading-5">{centre}</span>
+              <span className="block text-[12px] leading-4 text-[#5b716d]">{dash}</span>
+            </span>
+            <Link href={daily} className={crmSecondaryBtn}>{tx(zh, "Open centre", "開啟中心")}</Link>
+          </div>
+        ) : (
+          <p className="mt-3 text-[14px] leading-5 text-[#5b716d]">{tx(zh, "No centre yet", "尚未有中心")}</p>
+        )}
       </section>
     </CrmScreen>
   )

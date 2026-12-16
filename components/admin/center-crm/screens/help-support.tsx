@@ -1,13 +1,9 @@
 "use client"
 
 import { useLanguage } from "@/components/language-provider"
-import { CrmScreen, CrmTitle, crmPrimaryBtn, crmSecondaryBtn, panel, tx } from "@/components/admin/center-crm/screens/ui"
+import { CrmScreen, CrmTitle, crmPrimaryBtn, crmSecondaryBtn, noRecords, panel, tx } from "@/components/admin/center-crm/screens/ui"
 
 const GUIDES = ["Getting started", "Classes & families", "Payments & policy"]
-const CASES = [
-  ["CZ-2814", "Replacement time unavailable", "Centre action needed"],
-  ["CZ-2814 · Refund request", "ClassZ CS review", "Pending reply"],
-]
 
 export function HelpScreen() {
   const { locale } = useLanguage()
@@ -29,15 +25,7 @@ export function HelpScreen() {
       </section>
       <section className={panel}>
         <h2 className="text-[16px] font-[590] leading-[22px]">{tx(zh, "Service cases", "服務個案")}</h2>
-        <ul className="mt-3 flex flex-col gap-4 text-[14px] leading-5">
-          {CASES.map((row) => (
-            <li key={row[0]} className="grid gap-2 sm:grid-cols-3">
-              <span className="font-[590]">{row[0]}</span>
-              <span>{row[1]}</span>
-              <span>{row[2]}</span>
-            </li>
-          ))}
-        </ul>
+        <p className="mt-3 text-[14px] leading-5 text-[#5b716d]">{noRecords(zh)}</p>
       </section>
       <button type="button" className={`${crmPrimaryBtn} w-full`}>{tx(zh, "Contact ClassZ", "聯絡 ClassZ")}</button>
     </CrmScreen>

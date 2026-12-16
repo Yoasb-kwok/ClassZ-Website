@@ -3,16 +3,7 @@
 import Link from "next/link"
 import { useLanguage } from "@/components/language-provider"
 import { useCrmShell } from "@/components/admin/center-crm/workspace-shell"
-import { CrmScreen, CrmTitle, crmPrimaryBtn, crmSecondaryBtn, panel, tx } from "@/components/admin/center-crm/screens/ui"
-
-const HISTORY = [
-  ["October marketplace statement", "25 Oct 2026 · Marketplace statement", "HK$18,492", "Open"],
-  ["Golden Top · Watercolour", "18 Oct 2026 · Advertising purchase", "HK$799", "Paid"],
-  ["Featured Top · Maths & Words", "10 Oct 2026 · Advertising purchase", "HK$299", "Paid"],
-  ["September marketplace statement", "30 Sep 2026 · Marketplace statement", "HK$16,840", "Paid"],
-  ["Boost · Junior Ceramics", "15 Sep 2026 · Advertising purchase", "HK$99", "Paid"],
-  ["August marketplace statement", "31 Aug 2026 · Marketplace statement", "HK$14,600", "Paid"],
-]
+import { CrmScreen, CrmTitle, crmPrimaryBtn, crmSecondaryBtn, dash, noFinance, panel, tx } from "@/components/admin/center-crm/screens/ui"
 
 export function PlanBillingScreen() {
   const { locale } = useLanguage()
@@ -30,7 +21,7 @@ export function PlanBillingScreen() {
       <section className={panel}>
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="text-[16px] font-[590] leading-[22px]">{tx(zh, "Feedback-providing centre", "提供回饋的中心")}</h2>
-          <span className="text-[12px] font-[510] text-[#5b716d]">{tx(zh, "Locked by ClassZ", "由 ClassZ 鎖定")}</span>
+          <span className="text-[12px] font-[510] text-[#5b716d]">{dash}</span>
         </div>
         <p className="mt-1 text-[12px] leading-4 text-[#5b716d]">{tx(zh, "Assigned during onboarding · mutually exclusive with CRM-only classification", "於加入時指定 · 與只使用 CRM 的分類互斥")}</p>
         <p className="mt-3 text-[14px] leading-5">
@@ -41,7 +32,7 @@ export function PlanBillingScreen() {
         <section className={panel}>
           <div className="flex items-center gap-3">
             <h2 className="text-[16px] font-[590] leading-[22px]">{tx(zh, "Feedback-providing", "提供回饋")}</h2>
-            <span className="rounded-full bg-[#cfece5] px-3 py-1 text-[12px] font-[510]">{tx(zh, "Current", "目前")}</span>
+            <span className="rounded-full bg-[#f1f1f1] px-3 py-1 text-[12px] font-[510] text-[#5b716d]">{dash}</span>
           </div>
           <p className="mt-3 text-[14px] leading-5">{tx(zh, "Programme marketplace price includes the commercial arrangement under the agreed Terms and Conditions.", "課程市集價格已包括同意條款下的商業安排。")}</p>
           <dl className="mt-4 flex flex-col gap-3 text-[14px] leading-5">
@@ -54,7 +45,7 @@ export function PlanBillingScreen() {
         <section className={panel}>
           <div className="flex items-center gap-3">
             <h2 className="text-[16px] font-[590] leading-[22px]">{tx(zh, "CRM-only", "只使用 CRM")}</h2>
-            <span className="rounded-full bg-[#f1f1f1] px-3 py-1 text-[12px] font-[510] text-[#5b716d]">{tx(zh, "Not active", "未啟用")}</span>
+            <span className="rounded-full bg-[#f1f1f1] px-3 py-1 text-[12px] font-[510] text-[#5b716d]">{dash}</span>
           </div>
           <p className="mt-3 text-[14px] leading-5">{tx(zh, "For centres using ClassZ CRM without the feedback-providing arrangement. It is centre-level and mutually exclusive.", "給使用 ClassZ CRM、但沒有提供回饋安排的中心。以中心為單位，並且互斥。")}</p>
           <dl className="mt-4 flex flex-col gap-3 text-[14px] leading-5">
@@ -67,19 +58,7 @@ export function PlanBillingScreen() {
       <section className={panel}>
         <h2 className="text-[16px] font-[590] leading-[22px]">{tx(zh, "Billing history · All records", "帳單紀錄 · 全部")}</h2>
         <p className="mt-1 text-[14px] leading-5 text-[#5b716d]">{tx(zh, "Statements and advertising purchases are listed separately below. Select any record for dates, amounts and its payment status.", "結單與廣告購買分開列出。選擇任何紀錄以查看日期、金額及付款狀態。")}</p>
-        <ul className="mt-4 flex flex-col gap-4">
-          {HISTORY.map((row) => (
-            <li key={row[0]} className="grid items-center gap-3 lg:grid-cols-[1fr_auto_auto_auto]">
-              <span>
-                <span className="block text-[14px] font-[590] leading-5">{row[0]}</span>
-                <span className="block text-[12px] leading-4 text-[#5b716d]">{row[1]}</span>
-              </span>
-              <span className="text-[14px] font-[590]">{row[2]}</span>
-              <span className="rounded-full bg-[#f1f1f1] px-3 py-1 text-center text-[12px] font-[510]">{row[3]}</span>
-              <button type="button" className={crmSecondaryBtn}>{tx(zh, "View detail", "查看詳情")}</button>
-            </li>
-          ))}
-        </ul>
+        <p className="mt-4 text-[14px] leading-5 text-[#5b716d]">{noFinance(zh)}</p>
       </section>
     </CrmScreen>
   )
